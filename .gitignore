@@ -1,0 +1,48 @@
+# --- Terraform ---
+# Providers/modules baixados pelo `terraform init`
+.terraform/
+# State contém IDs, ARNs e às vezes segredos: nunca vai pro git
+*.tfstate
+*.tfstate.*
+# Variáveis reais (e-mail, usuário etc.); só o .example é versionado
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Arquivos de plan salvos podem conter valores sensíveis
+*.tfplan
+tfplan
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Ambiente local ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig*
+
+# --- Editor / SO ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# --- Ferramentas ---
+.superpowers/
