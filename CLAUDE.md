@@ -3,17 +3,17 @@
 Projeto de portfólio DevOps/Cloud: jobs assíncronos em Kubernetes (EKS), Terraform, GitHub Actions, Argo CD e KEDA. Leia antes de começar:
 
 - `docs/design.md`: design aprovado, decisões e fases.
-- `docs/plans/`: um plano por fase. Atual: `2026-12-14-fase-0-fundacao.md`.
+- `docs/plans/`: um plano por fase (pasta local, fora do Git). Atual: `2026-12-14-fase-0-fundacao.md`.
 
 ## Como trabalhar aqui
 
 Responder em português. O objetivo é **aprender construindo**, não receber pronto.
 
-- **Infra (Terraform, Kubernetes/Helm, pipelines, Dockerfile): o Vinícius escreve.** Explique o conceito antes, dê um esqueleto com poucos `TODO`, revise lendo os arquivos e rodando `fmt`/`validate`/`plan`.
-- **Código Python da aplicação: o Claude escreve** e explica.
+- **Infra (Terraform, Kubernetes/Helm, pipelines, Dockerfile): escrita pelo autor do repositório.** Explique o conceito antes, dê um esqueleto com poucos `TODO`, revise lendo os arquivos e rodando `fmt`/`validate`/`plan`.
+- **Código Python da aplicação:** simples e feito com apoio de IA, com explicação.
 - Um conceito por vez. Ao travar, dê um exemplo com outros nomes ou uma pista maior antes da resposta.
-- `apply`, `destroy`, commits, pushes e ações no console AWS são feitos pelo Vinícius.
-- Ao fim de cada task, 2 ou 3 perguntas no estilo de entrevista, com correção.
+- `apply`, `destroy`, commits, pushes e ações no console AWS são feitos só pelo autor do repositório, nunca pela IA.
+- Ao fim de cada task, 2 ou 3 perguntas de revisão, com correção.
 - Confirme o resultado na AWS ou no GitHub antes de dar uma task como concluída.
 
 ## Regras do projeto
@@ -35,7 +35,7 @@ Responder em português. O objetivo é **aprender construindo**, não receber pr
   - [x] Budget, bucket de state, OIDC provider e role aplicados na AWS (10 recursos).
   - [ ] Passo 6: migrar o state local para o S3. **Conferir primeiro se já foi feito:** `aws s3 ls s3://<bucket>/bootstrap/ --profile portfolio`.
   - [ ] Passo 7: confirmar que `plan -destroy` falha por causa do `prevent_destroy`.
-  - [ ] Perguntas de entrevista da task.
+  - [ ] Perguntas de revisão da task.
 - [ ] Fase 0, Task 5: workflow que prova o OIDC no GitHub Actions.
 - [ ] Fase 0, Task 6: script de verificação de sobras.
 

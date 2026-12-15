@@ -9,7 +9,6 @@ Projeto de portfólio com foco em DevOps/Cloud na AWS. Toda a infraestrutura sob
 ## Documentação
 
 - [Design e decisões de arquitetura](docs/design.md)
-- [Planos de implementação](docs/plans/)
 
 ## Status
 

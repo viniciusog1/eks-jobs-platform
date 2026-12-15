@@ -48,3 +48,6 @@ kubeconfig*
 
 # --- Ferramentas ---
 .superpowers/
+
+# --- Anotações pessoais de estudo ---
+docs/plans/

@@ -1,16 +1,16 @@
-# Projeto de Portfólio AWS DevOps — Design
+# eks-jobs-platform — Design
 
-Data: 2026-12-14 · Status: aguardando aprovação
+Data: 2026-12-14
 
-## 1. Intenção e porquê
+## 1. Objetivo
 
-Vinícius (AWS SAA-C03, Dev RPA com Python/FastAPI/Celery/RabbitMQ/Docker) quer migrar para vagas **DevOps/Cloud**. Precisa de um projeto no GitHub que:
+Construir uma plataforma de processamento assíncrono de jobs na AWS, do código à operação, demonstrando:
 
-- prove na prática os requisitos mais pedidos nas vagas, em ordem: **Kubernetes > CI/CD > Terraform > Docker**;
-- feche as lacunas do currículo: Terraform "básico", nenhum CI/CD, EKS/ECS só "conceitos", sem observabilidade;
-- conte uma história coerente na entrevista: *"opero hoje um sistema distribuído de jobs; aqui mostro como levo isso para AWS do jeito certo"*.
-
-Ele quer **aprender construindo**, não receber pronto (ver seção 6).
+- infraestrutura reproduzível em Terraform;
+- Kubernetes, com paridade entre o ambiente local e o EKS;
+- entrega contínua com GitHub Actions e GitOps;
+- autoscaling pela profundidade da fila e observabilidade;
+- controle de custo: tudo sobe e é destruído sob demanda.
 
 ## 2. Metas, não-metas, anti-metas
 
@@ -28,12 +28,12 @@ Ele quer **aprender construindo**, não receber pronto (ver seção 6).
 - Custo recorrente após o fim: nada pago pode ficar ligado.
 - Credenciais AWS estáticas no GitHub ou no código.
 - Recursos criados pelo console sem estar no Terraform.
-- Projeto que ele não consiga explicar linha a linha numa entrevista.
+- Decisões sem justificativa ou trade-off registrado.
 
 ## 3. Restrições
 
 - **Custo:** paga só durante construção. Alerta AWS Budgets em US$ 20 (50/80/100%). EKS sobe só em sessões curtas (2–4h) e é destruído no fim de cada uma. Meta total: US$ 10–30.
-- **Permanentes (custo ~zero):** bucket S3 de state do Terraform, role IAM OIDC do GitHub, budget. Removidos no encerramento final (ou mantidos, a critério dele — centavos/mês).
+- **Permanentes (custo ~zero):** bucket S3 de state do Terraform, role IAM OIDC do GitHub, budget. Removidos no encerramento final (ou mantidos: centavos/mês).
 - Máquina de desenvolvimento: macOS.
 
 ## 4. Abordagens consideradas
@@ -41,8 +41,8 @@ Ele quer **aprender construindo**, não receber pronto (ver seção 6).
 | | Abordagem | Trade-off | Escolha |
 |---|---|---|---|
 | A | EKS ligado durante todo o desenvolvimento | Mais simples; ~US$ 150/mês | ✗ |
-| **B** | **Dev em Kubernetes local (kind); EKS só em sessões apply/destroy** | Barato (US$ 10–30); exige paridade local↔AWS; vira argumento de entrevista (infra reproduzível + consciência de custo) | **✓ escolhida por ele** |
-| C | k3s numa EC2 | Quase grátis; vale pouco no currículo (vagas pedem EKS) | ✗ |
+| **B** | **Dev em Kubernetes local (kind); EKS só em sessões apply/destroy** | Barato (US$ 10–30); exige paridade local↔AWS; prova que a infra é reproduzível e mantém o custo sob controle | **✓** |
+| C | k3s numa EC2 | Quase grátis; não exercita EKS nem a integração com IAM | ✗ |
 
 ## 5. Arquitetura
 
@@ -52,7 +52,7 @@ Ele quer **aprender construindo**, não receber pronto (ver seção 6).
 - **Persistência:** fila **SQS** (+ DLQ), status/resultados em **DynamoDB**.
 - **Local:** **LocalStack** emula SQS + DynamoDB (um container só); mesma aplicação, só muda endpoint via env var.
 
-*Por que SQS e não RabbitMQ:* mostra integração nativa AWS + IAM por pod (EKS Pod Identity), sem servidor de fila para operar. RabbitMQ ele já tem na experiência real — o contraste vira assunto de entrevista.
+*Por que SQS e não RabbitMQ:* mostra integração nativa AWS + IAM por pod (EKS Pod Identity), sem servidor de fila para operar. O custo é ficar mais preso à AWS do que com RabbitMQ.
 
 ### Containers (Docker)
 - Dockerfile multi-stage, imagem slim, usuário não-root, healthcheck.
@@ -88,11 +88,9 @@ Ele quer **aprender construindo**, não receber pronto (ver seção 6).
 - `Makefile`: `make local-up`, `make local-down`, `make aws-up`, `make aws-down`, `make load-test`.
 - Script de verificação pós-destroy: lista recursos com a tag `Project` ainda existentes (garante custo zero).
 
-## 6. Formato de trabalho (decidido por ele: híbrido)
+## 6. Autoria
 
-- **Infra (Terraform, manifests/Helm, pipelines, Dockerfile): Vinícius escreve.** Claude explica conceito e porquê, dá esqueleto/dicas, revisa; ao fim de cada etapa, 2–3 perguntas estilo entrevista.
-- **Código Python da app: Claude escreve** e explica.
-- Etapas pequenas; cada uma termina com algo funcionando + commit.
+A infraestrutura (Terraform, Helm, pipelines e Dockerfile) é escrita por mim. O código Python da aplicação é propositalmente simples e feito com apoio de IA. O foco do projeto é a plataforma.
 
 ## 7. Fases
 
@@ -106,7 +104,7 @@ Ele quer **aprender construindo**, não receber pronto (ver seção 6).
 7. **Sessões EKS:** `make aws-up`, validar fluxo completo, gravar demo/prints, `make aws-down`, verificação de custo zero.
 8. **Polimento:** README, diagrama de arquitetura, tabela de custo, ADRs curtos das decisões, seção "o que eu faria em produção".
 
-## 8. Fica a critério do builder
+## 8. Decisões em aberto
 
 - Nomes de recursos, estrutura exata de pastas, versões (usar as estáveis atuais).
 - Detalhes do que o worker extrai da URL.
