@@ -33,7 +33,7 @@ Responder em português. O objetivo é **aprender construindo**, não receber pr
 - [x] Fase 0, Tasks 1 a 3: ferramentas, conta AWS com SSO, repositório.
 - [ ] Fase 0, Task 4: `bootstrap/`
   - [x] Budget, bucket de state, OIDC provider e role aplicados na AWS (10 recursos).
-  - [ ] Passo 6: migrar o state local para o S3. **Conferir primeiro se já foi feito:** `aws s3 ls s3://<bucket>/bootstrap/ --profile portfolio`.
+  - [x] Passo 6: state migrado para o S3 (`backend.tf` versionado, bucket em `backend.hcl`).
   - [ ] Passo 7: confirmar que `plan -destroy` falha por causa do `prevent_destroy`.
   - [ ] Perguntas de revisão da task.
 - [ ] Fase 0, Task 5: workflow que prova o OIDC no GitHub Actions.
