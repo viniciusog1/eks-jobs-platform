@@ -7,6 +7,8 @@
 # Variáveis reais (e-mail, usuário etc.); só o .example é versionado
 *.tfvars
 !*.tfvars.example
+# Config parcial do backend (nome do bucket contém o ID da conta)
+backend.hcl
 crash.log
 crash.*.log
 override.tf
