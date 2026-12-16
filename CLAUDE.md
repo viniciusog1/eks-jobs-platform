@@ -31,11 +31,11 @@ Responder em português. O objetivo é **aprender construindo**, não receber pr
 ## Progresso (atualizar ao fim de cada task)
 
 - [x] Fase 0, Tasks 1 a 3: ferramentas, conta AWS com SSO, repositório.
-- [ ] Fase 0, Task 4: `bootstrap/`
+- [x] Fase 0, Task 4: `bootstrap/`
   - [x] Budget, bucket de state, OIDC provider e role aplicados na AWS (10 recursos).
   - [x] Passo 6: state migrado para o S3 (`backend.tf` versionado, bucket em `backend.hcl`).
-  - [ ] Passo 7: confirmar que `plan -destroy` falha por causa do `prevent_destroy`.
-  - [ ] Perguntas de revisão da task.
+  - [x] Passo 7: confirmar que `plan -destroy` falha por causa do `prevent_destroy`.
+  - [x] Perguntas de revisão da task.
 - [ ] Fase 0, Task 5: workflow que prova o OIDC no GitHub Actions.
 - [ ] Fase 0, Task 6: script de verificação de sobras.
 
