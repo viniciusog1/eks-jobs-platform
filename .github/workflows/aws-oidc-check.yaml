@@ -1,0 +1,22 @@
+name: aws-oidc-check
+
+on:
+  workflow_dispatch: # roda só quando você manda
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assumir a role na AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: "us-east-1"
+          mask-aws-account-id: true # esconde o ID da conta nos logs
+
+      - name: Mostrar quem sou eu
+        run: aws sts get-caller-identity --query Arn --output text
