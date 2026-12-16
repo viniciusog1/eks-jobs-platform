@@ -25,3 +25,15 @@ variable "monthly_budget_usd" {
   type        = number
   default     = 10
 }
+
+variable "github_owner_id" {
+  description = "ID numérico do dono do repositório no GitHub"
+  type        = string
+  default     = "61568422"
+}
+
+variable "github_repo_id" {
+  description = "ID numérico do repositório no GitHub"
+  type        = string
+  default     = "1496373160"
+}
